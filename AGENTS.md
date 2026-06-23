@@ -24,6 +24,7 @@ rg-toolkit/
 
 - Treat `developer` as the base branch for new work unless the user explicitly says otherwise.
 - Before making changes, check the current branch and working tree with Git.
+- Before performing any repository-changing action, explain the intended approach and wait for explicit user approval.
 - If starting new work from `developer`, create a dedicated branch using a Conventional Commits-style prefix:
   - `feat/<short-description>`
   - `fix/<short-description>`
@@ -40,9 +41,23 @@ rg-toolkit/
 
 This repository should preserve the working context of the project as it evolves. Treat documentation as a living system that records both what changed and how we work.
 
+## Approval Before Changes
+
+The user wants an explicit approval step before any meaningful action is executed.
+
+Before changing files, creating commits, switching or creating branches, pushing, installing dependencies, running migrations, or executing any action that materially changes repository state:
+
+- Explain the proposed approach in plain language.
+- List the files, directories, branch, commit message, or commands that are expected to be affected when relevant.
+- Ask for explicit approval before proceeding.
+- Wait for the user's approval before executing the change.
+
+Small read-only inspection commands are allowed without prior approval when they are needed to understand the repository. If a request is urgent or ambiguous, still prefer asking before modifying state.
+
 For every task:
 
 - Start by reading the relevant files and checking Git status.
+- Present the plan and request approval before making changes.
 - Confirm whether the current branch is appropriate.
 - Prefer starting from `developer` for new work.
 - Create a task branch when the work is more than a tiny documentation typo.
@@ -69,18 +84,26 @@ If documentation is not updated, be ready to explain why it was not necessary.
 
 ## Changelog Policy
 
-Follow a Commitizen-friendly Conventional Commits style. Group changes under these sections when relevant:
+Follow a Commitizen-friendly Conventional Commits style. Group changes under sections that map to commit types:
 
-- `Added`
-- `Changed`
-- `Deprecated`
-- `Removed`
-- `Fixed`
-- `Security`
+- `Features` for `feat`.
+- `Bug Fixes` for `fix`.
+- `Documentation` for `docs`.
+- `Tests` for `test`.
+- `Refactoring` for `refactor`.
+- `Chores` for `chore`.
+- `Styles` for `style`.
 
 Keep the top section as `Unreleased` until a version tag exists.
 
-Every notable change should have exactly one concise changelog entry unless the work naturally spans multiple categories. Prefer user-facing language over implementation detail.
+Write entries with a bold scope followed by a concise description, for example:
+
+```text
+- **repo:** bootstrap repository structure and documentation.
+- **agents:** document approval-before-change workflow.
+```
+
+Every notable change should have exactly one concise changelog entry unless the work naturally spans multiple commit-type categories. Prefer user-facing language over implementation detail.
 
 ## Testing Expectations
 

@@ -6,17 +6,18 @@ This project follows a Commitizen-friendly style based on Conventional Commits. 
 
 ## [Unreleased]
 
-### Added
+### Chores
 
-- Add initial repository documentation with `README.md`.
-- Add `AGENTS.md` with working instructions for Codex and other language model agents.
-- Add base source and test directories for future components.
-- Add changelog structure for future releases.
-- Add operating agreement for sequencing changes, updating documentation, and keeping `AGENTS.md` as living repository memory.
+- **repo:** bootstrap repository structure and documentation.
+- **repo:** add base source and test directories for future components.
+- **changelog:** add Commitizen-friendly changelog structure for future releases.
 
-### Changed
+### Documentation
 
-- Clarify documentation update expectations in `README.md`.
+- **agents:** add working instructions for Codex and other language model agents.
+- **agents:** add operating agreement for sequencing changes, updating documentation, and keeping `AGENTS.md` as living repository memory.
+- **agents:** document the required explicit approval step before repository-changing actions.
+- **readme:** clarify documentation update expectations.
 
 ## Commitizen Reference
 
