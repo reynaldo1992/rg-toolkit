@@ -8,6 +8,7 @@ This project follows a Commitizen-friendly style based on Conventional Commits. 
 
 ### Chores
 
+- **project:** add a minimal `pyproject.toml` with Python metadata and development tools.
 - **repo:** bootstrap repository structure and documentation.
 - **repo:** add base source and test directories for future components.
 - **changelog:** add Commitizen-friendly changelog structure for future releases.

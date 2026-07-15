@@ -34,6 +34,24 @@ rg-toolkit/
 | `tests/components/` | Tests that validate components in `src/components/`. |
 | `AGENTS.md` | Working instructions, guardrails, and durable project memory for Codex and other language model agents. |
 | `CHANGELOG.md` | Human-readable release and change history using a Commitizen-friendly style. |
+| `pyproject.toml` | Basic project metadata, dependencies, and development tool configuration. |
+
+## Getting Started
+
+This project requires Python 3.11 or newer. Create and activate a virtual environment, then install the development tools:
+
+```bash
+python -m venv .venv
+```
+
+On Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+```
+
+The main dependency list is currently empty. Add libraries to `dependencies` in `pyproject.toml` when the project starts using them.
 
 ## Development Workflow
 
